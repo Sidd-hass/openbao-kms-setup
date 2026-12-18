@@ -1,0 +1,9 @@
+{
+  "db_name": "_prod_erpnext",
+  "db_password": "lwxKzYjtgBxaODC+t1XhQe8fgMQ7OjPx",
+  "iris_sso": {
+    "hs256_active_kid": "hs-20261218044504",
+    "hs256_secrets": {"hs-20261218044504":"sOGOkL4hExONGjaQtYZO_YpQM4bpQ6zzin7biO51-8mpFredaQD58ONOE7AhrZgLoGjbWuUfPUtXGd2NhOJw_A"},
+    "iris_public_keys": {"iris-prod-2026-12":"-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3V60W6N6sXaMxaRs9u2N\nARLn2G1MM+qD9yMo4MZNbBA1DV3pFgvifT4cHKba2659e4wu9SGQuaayxBgOMg1n\nylMAT9M5wwGLoHa5T3c8Pr2kcfTevwlB/EpZ73HdJkaDuUDd1IoDGwZPevVIKRBx\n48l0QW7NWUlQZnUc88cCj18z7snML67XM5xdHTtPbXzNbPsvtlF9ZRzmRPL2Yx5t\n3qJvJth1bMzDl92S521DHYSxVRiZgLgs7/070LMYYFloTS9uywYRA1PUQALkDsvI\nFI9k96vZlHfjMZppY1tl6cmO1ua3YDdtP7EbZcSOOYnIezsQmkSNpi2vf1t6/k3Y\nnwIDAQAB\n-----END PUBLIC KEY-----\n"}
+  }
+}

@@ -1,0 +1,4 @@
+# ERPNext __ENV__ server: read-only, and only its own environment's secrets.
+path "secret/data/erpnext/__ENV__/*" {
+  capabilities = ["read"]
+}

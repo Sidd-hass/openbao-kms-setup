@@ -1,0 +1,9 @@
+{
+  "db_name": "_uat_erpnext",
+  "db_password": "G07+c+EkLWYst1yJ6E5QZ9aO/jzRpiik",
+  "iris_sso": {
+    "hs256_active_kid": "hs-20261218045041",
+    "hs256_secrets": {"hs-20261218045041":"HWK0Unklfd_apbXMWj2l8u1hKfK7xQwEs1wAJXEppuip_4p97MG2YvErBHtUiCSKgb7x1qNmYJW3cfRkhTvL1Q"},
+    "iris_public_keys": {"iris-uat-2027-06":"-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjMD7sYTrEZ42D+x13UVj\nVtYE0PjypjcgK0XfUEhuCo2L4HMtKIXXqWtu97s4FLcoi+jqDFv4vrqIqkb0HyqF\nG9Q9CEUC13T57ONpJSX5fGp7Rbxs1c+gMBeaEE9rSlbwow+6F6nXL/nhfEO/7u+I\nsDO6PL7aqRgeqjeCAeHt31gSBI9/50oEvXasdlRVWeOj/5JIg4N92VnNqDinDguv\n7p3LrEYyhNm2o2i/EgpyJfY+XNIyCRhXoA1JwzYzzKGeZ5VTnuVAL7X/JjG43cKm\nugmWKGliae/AhbN3OH5I+CBtBBpQlOtDSCWnJ7SjpcnbbqPdLGJVpKHu7+Qqzq36\nqwIDAQAB\n-----END PUBLIC KEY-----\n"}
+  }
+}

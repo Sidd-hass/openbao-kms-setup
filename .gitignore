@@ -1,0 +1,7 @@
+# secrets / local state - never commit
+# .state/
+# agent/creds/*/role_id
+# agent/creds/*/secret_id
+# erpnext_side/sites/*/site_config.json
+# erpnext_side/sites/*/reload.log
+# iris_side_demo/

@@ -1,0 +1,14 @@
+{{- $env := env "SSO_ENV" -}}
+{{- with $site := secret (printf "secret/data/erpnext/%s/site" $env) -}}
+{{- with $sso := secret (printf "secret/data/erpnext/%s/iris-sso" $env) -}}
+{
+  "db_name": {{ $site.Data.data.db_name | toJSON }},
+  "db_password": {{ $site.Data.data.db_password | toJSON }},
+  "iris_sso": {
+    "hs256_active_kid": {{ $sso.Data.data.hs256_active_kid | toJSON }},
+    "hs256_secrets": {{ $sso.Data.data.hs256_secrets | toJSON }},
+    "iris_public_keys": {{ $sso.Data.data.iris_public_keys | toJSON }}
+  }
+}
+{{ end -}}
+{{- end -}}

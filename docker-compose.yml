@@ -1,0 +1,79 @@
+# IRIS -> ERPNext SSO: secrets-management POC (DT / ERPNext side)
+#
+#   openbao     secrets manager (raft storage, real init/unseal, audit log)
+#   agent-uat   stands in for the ERPNext UAT server: logs in with AppRole and
+#               renders sites/uat.local/site_config.json (0600)
+#   agent-prod  same for production, with its own AppRole and secret path
+#
+# Fixed IPs so the AppRole logins can be bound to "the ERPNext server's IP",
+# as they would be in production.
+name: iris-sso-secrets-poc
+
+x-bao-image: &bao_image openbao/openbao:2.7.4
+
+services:
+  openbao:
+    image: *bao_image
+    entrypoint: ["bao", "server", "-config=/openbao/config/server.hcl"]
+    environment:
+      BAO_ADDR: http://127.0.0.1:8200
+    ports:
+      - "127.0.0.1:8200:8200"
+    volumes:
+      - ./openbao/config:/openbao/config:ro
+      - bao-data:/openbao/file
+      - bao-audit:/openbao/logs
+    networks:
+      secrets:
+        ipv4_address: 10.213.77.10
+    restart: unless-stopped
+
+  agent-uat:
+    image: *bao_image
+    profiles: ["agents"]
+    entrypoint: ["bao", "agent", "-config=/agent/agent.hcl"]
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      SSO_ENV: uat
+      HOME: /tmp
+      BAO_ADDR: http://10.213.77.10:8200
+    volumes:
+      - ./agent/agent.hcl:/agent/agent.hcl:ro
+      - ./agent/templates:/agent/templates:ro
+      - ./agent/creds/uat:/agent/creds:ro
+      - ./erpnext_side/sites/uat.local:/render
+    networks:
+      secrets:
+        ipv4_address: 10.213.77.21
+    depends_on: [openbao]
+    restart: unless-stopped
+
+  agent-prod:
+    image: *bao_image
+    profiles: ["agents"]
+    entrypoint: ["bao", "agent", "-config=/agent/agent.hcl"]
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      SSO_ENV: prod
+      HOME: /tmp
+      BAO_ADDR: http://10.213.77.10:8200
+    volumes:
+      - ./agent/agent.hcl:/agent/agent.hcl:ro
+      - ./agent/templates:/agent/templates:ro
+      - ./agent/creds/prod:/agent/creds:ro
+      - ./erpnext_side/sites/prod.local:/render
+    networks:
+      secrets:
+        ipv4_address: 10.213.77.22
+    depends_on: [openbao]
+    restart: unless-stopped
+
+networks:
+  secrets:
+    ipam:
+      config:
+        - subnet: 10.213.77.0/24
+
+volumes:
+  bao-data:
+  bao-audit:
